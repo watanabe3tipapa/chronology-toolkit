@@ -95,7 +95,12 @@ let activeFilters = CATEGORIES.map(() => true);
 function loadData() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (d && Array.isArray(d.notes) && d.notes.length > 0 && d.notes.every(n => n.id && n.title && Array.isArray(n.events))) {
+        return d;
+      }
+    }
   } catch (e) {}
   return defaultData();
 }
