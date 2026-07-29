@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防災クロノロジー・ツールキット</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", sans-serif;
+    margin: 0; padding: 0;
+    background: #f5f7fa;
+    color: #1a1a2e;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh;
+  }
+  h1 { font-size: 1.8rem; margin-bottom: .5rem; }
+  p.sub { color: #555; margin-bottom: 2rem; }
+  .cards { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    padding: 2rem;
+    width: 280px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+  .card h2 { margin: 0 0 .5rem; font-size: 1.3rem; }
+  .card p { margin: 0; font-size: .9rem; color: #666; line-height: 1.5; }
+  .badge {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: .25rem .75rem;
+    border-radius: 20px;
+    font-size: .8rem;
+    background: #e8f0fe;
+    color: #1967d2;
+  }
+  footer { margin-top: 3rem; font-size: .8rem; color: #999; }
+</style>
+</head>
+<body>
+  <h1>防災クロノロジー・ツールキット</h1>
+  <p class="sub">地震に備える、災害を記録する — 2つのWebツール</p>
+  <div class="cards">
+    <a class="card" href="mtl/">
+      <h2>地震マイ・タイムライン</h2>
+      <p>発災直後からの行動計画を作成。<br>家族メンバーの割当、持ち出しリスト、印刷対応。</p>
+      <span class="badge">自分用</span>
+    </a>
+    <a class="card" href="ptl/">
+      <h2>災害クロノロジー</h2>
+      <p>実際の災害を時系列で整理。<br>カテゴリフィルタ、CSV/MDエクスポート対応。</p>
+      <span class="badge">調査・研究用</span>
+    </a>
+  </div>
+  <footer>chronology-toolkit</footer>
+</body>
+</html>
