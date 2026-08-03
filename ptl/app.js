@@ -135,7 +135,7 @@ function renderNotes(main) {
     html += '<table><thead><tr><th>災害名</th><th>イベント数</th><th>作成日</th><th class="actions"></th></tr></thead><tbody>';
     data.notes.forEach((n, i) => {
       const isCurrent = n.id === data.currentNoteId;
-      html += '<tr style="' + (isCurrent ? 'background:#e8eaf6' : '') + '"><td>' + esc(n.title) + (isCurrent ? ' (編集中)' : '') + '</td><td>' + n.events.length + '件</td><td>' + n.createdAt + '</td><td class="actions"><button class="btn btn-primary btn-sm" onclick="selectNote(\' + n.id + \')">編集</button><button class="btn btn-danger btn-sm" onclick="deleteNote(\' + n.id + \')">削除</button></td></tr>';
+      html += '<tr style="' + (isCurrent ? 'background:#e8eaf6' : '') + '"><td>' + esc(n.title) + (isCurrent ? ' (編集中)' : '') + '</td><td>' + n.events.length + '件</td><td>' + n.createdAt + '</td><td class="actions"><button class="btn btn-primary btn-sm" onclick="selectNote(\'' + n.id + '\')">編集</button><button class="btn btn-danger btn-sm" onclick="deleteNote(\'' + n.id + '\')">削除</button></td></tr>';
     });
     html += '</tbody></table>';
   }
@@ -178,7 +178,7 @@ function renderEvents(main) {
   } else {
     html += '<table><thead><tr><th>日時</th><th>カテゴリ</th><th>内容</th><th class="actions"></th></tr></thead><tbody>';
     sorted.forEach(e => {
-      html += '<tr><td style="white-space:nowrap">' + esc(e.datetime.replace("T", " ")) + '</td><td><span class="tl-cat cat-' + e.catIndex + '">' + esc(CATEGORIES[e.catIndex].label) + '</span></td><td>' + esc(e.content) + '</td><td class="actions"><button class="btn btn-danger btn-sm" onclick="deleteEvent(\' + e.id + \')">削除</button></td></tr>';
+      html += '<tr><td style="white-space:nowrap">' + esc(e.datetime.replace("T", " ")) + '</td><td><span class="tl-cat cat-' + e.catIndex + '">' + esc(CATEGORIES[e.catIndex].label) + '</span></td><td>' + esc(e.content) + '</td><td class="actions"><button class="btn btn-danger btn-sm" onclick="deleteEvent(\'' + e.id + '\')">削除</button></td></tr>';
     });
     html += '</tbody></table>';
   }

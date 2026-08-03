@@ -35,19 +35,22 @@ function loadData() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      // ensure all phase entries exist
-      PHASES.forEach(p => {
-        if (!parsed.phases.find(x => x.phaseId === p.id)) {
-          parsed.phases.push({ phaseId: p.id, actions: [] });
-        }
-      });
-      // ensure all item categories exist
-      ITEM_CATEGORIES.forEach(c => {
-        if (!parsed.items.find(x => x.category === c)) {
-          parsed.items.push({ category: c, entries: [] });
-        }
-      });
-      return parsed;
+      if (parsed && typeof parsed === "object" && Array.isArray(parsed.family) && Array.isArray(parsed.phases) && Array.isArray(parsed.items)) {
+        if (typeof parsed.name !== "string" || !parsed.name) parsed.name = "我が家のタイムライン";
+        // ensure all phase entries exist
+        PHASES.forEach(p => {
+          if (!parsed.phases.find(x => x.phaseId === p.id)) {
+            parsed.phases.push({ phaseId: p.id, actions: [] });
+          }
+        });
+        // ensure all item categories exist
+        ITEM_CATEGORIES.forEach(c => {
+          if (!parsed.items.find(x => x.category === c)) {
+            parsed.items.push({ category: c, entries: [] });
+          }
+        });
+        return parsed;
+      }
     }
   } catch (e) { /* ignore */ }
   return defaultData();
