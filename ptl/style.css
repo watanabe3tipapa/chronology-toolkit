@@ -64,6 +64,11 @@ table .actions { white-space: nowrap; text-align: right; }
 .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
 .filter-bar button { padding: 4px 10px; border: 1px solid #ccc; border-radius: 12px; background: #fff; cursor: pointer; font-size: 0.8rem; }
 .filter-bar button.active { background: #1a237e; color: #fff; border-color: #1a237e; }
+.filter-bar input { flex: 1; min-width: 200px; padding: 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.85rem; }
+
+.tl-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.stat-chip { font-size: 0.75rem; padding: 2px 8px; border-radius: 10px; color: #fff; }
+.tl-date-group { margin: 14px 0 2px; padding-bottom: 2px; font-weight: bold; font-size: 0.9rem; color: #1a237e; border-bottom: 1px solid #e3e8f1; }
 
 @media print {
   header, nav, .no-print { display: none !important; }

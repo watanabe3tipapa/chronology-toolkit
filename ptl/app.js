@@ -92,6 +92,7 @@ function defaultData() {
 let data = loadData();
 let currentScreen = "notes";
 let activeFilters = CATEGORIES.map(() => true);
+let editingEventId = null;
 function loadData() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -171,14 +172,14 @@ function renderEvents(main) {
     main.innerHTML = '<div class="card empty-state"><p>まず災害ノートを選択してください</p><button class="btn btn-primary mt-16" onclick="navigate(\'notes\')">災害管理へ</button></div>';
     return;
   }
-  let html = '<div class="card"><h2>イベント追加 — ' + esc(note.title) + '</h2><div class="form-row"><div class="form-group"><label>日時</label><input type="datetime-local" id="event-datetime" /></div><div class="form-group"><label>カテゴリ</label><select id="event-category">' + CATEGORIES.map((c, i) => '<option value="' + i + '">' + esc(c.label) + '</option>').join("") + '</select></div></div><div class="form-group"><label>内容</label><textarea id="event-content" placeholder="発生した事象を具体的に記述"></textarea></div><div class="form-group"><label>出典URL（任意）</label><input type="url" id="event-source" placeholder="https://..." /></div><button class="btn btn-primary" onclick="addEvent()">追加</button></div><div class="card"><h2>イベント一覧（降順）</h2>';
+  let html = '<div class="card"><h2>イベント追加 — ' + esc(note.title) + '</h2><div class="form-row"><div class="form-group"><label>日時</label><input type="datetime-local" id="event-datetime" /></div><div class="form-group"><label>カテゴリ</label><select id="event-category">' + CATEGORIES.map((c, i) => '<option value="' + i + '">' + esc(c.label) + '</option>').join("") + '</select></div></div><div class="form-group"><label>内容</label><textarea id="event-content" placeholder="発生した事象を具体的に記述"></textarea></div><div class="form-group"><label>出典URL（任意）</label><input type="url" id="event-source" placeholder="https://..." /></div><button class="btn btn-primary" id="add-event-btn" onclick="addEvent()">' + (editingEventId ? '更新' : '追加') + '</button> <button class="btn btn-secondary" id="cancel-edit-btn" style="' + (editingEventId ? '' : 'display:none') + '" onclick="cancelEdit()">キャンセル</button> <button class="btn btn-secondary" onclick="importCSV()">CSVからインポート</button></div><div class="card"><h2>イベント一覧（降順）</h2>';
   const sorted = [...note.events].sort((a, b) => b.datetime.localeCompare(a.datetime));
   if (sorted.length === 0) {
     html += '<div class="empty-state"><p>まだイベントがありません</p></div>';
   } else {
     html += '<table><thead><tr><th>日時</th><th>カテゴリ</th><th>内容</th><th class="actions"></th></tr></thead><tbody>';
     sorted.forEach(e => {
-      html += '<tr><td style="white-space:nowrap">' + esc(e.datetime.replace("T", " ")) + '</td><td><span class="tl-cat cat-' + e.catIndex + '">' + esc(CATEGORIES[e.catIndex].label) + '</span></td><td>' + esc(e.content) + '</td><td class="actions"><button class="btn btn-danger btn-sm" onclick="deleteEvent(\'' + e.id + '\')">削除</button></td></tr>';
+      html += '<tr><td style="white-space:nowrap">' + esc(e.datetime.replace("T", " ")) + '</td><td><span class="tl-cat cat-' + e.catIndex + '">' + esc(CATEGORIES[e.catIndex].label) + '</span></td><td>' + esc(e.content) + '</td><td class="actions"><button class="btn btn-secondary btn-sm" onclick="editEvent(\'' + e.id + '\')">編集</button> <button class="btn btn-danger btn-sm" onclick="deleteEvent(\'' + e.id + '\')">削除</button></td></tr>';
     });
     html += '</tbody></table>';
   }
@@ -192,9 +193,107 @@ function addEvent() {
   const content = document.getElementById("event-content").value.trim();
   const source = document.getElementById("event-source").value.trim();
   if (!datetime || !content) return;
-  note.events.push({ id: Date.now().toString(), datetime, catIndex, content, source });
+  if (editingEventId) {
+    const e = note.events.find(x => x.id === editingEventId);
+    if (e) {
+      e.datetime = datetime;
+      e.catIndex = catIndex;
+      e.content = content;
+      e.source = source;
+    }
+    editingEventId = null;
+  } else {
+    note.events.push({ id: Date.now().toString(), datetime, catIndex, content, source });
+  }
   saveData();
   renderEvents(document.getElementById("screen"));
+}
+
+function editEvent(id) {
+  const note = currentNote();
+  const e = note.events.find(x => x.id === id);
+  if (!e) return;
+  editingEventId = id;
+  document.getElementById("event-datetime").value = e.datetime;
+  document.getElementById("event-category").value = e.catIndex;
+  document.getElementById("event-content").value = e.content;
+  document.getElementById("event-source").value = e.source || "";
+  document.getElementById("add-event-btn").textContent = "更新";
+  document.getElementById("cancel-edit-btn").style.display = "";
+  document.getElementById("screen").scrollIntoView({ behavior: "smooth" });
+}
+
+function cancelEdit() {
+  editingEventId = null;
+  renderEvents(document.getElementById("screen"));
+}
+
+function parseCSVLine(line) {
+  const out = [];
+  let cur = "";
+  let inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inQ) {
+      if (ch === '"') {
+        if (line[i + 1] === '"') { cur += '"'; i++; } else { inQ = false; }
+      } else {
+        cur += ch;
+      }
+    } else if (ch === '"') {
+      inQ = true;
+    } else if (ch === ",") {
+      out.push(cur);
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+
+function importCSV() {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = ".csv,text/csv";
+  input.onchange = () => {
+    const f = input.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const note = currentNote();
+      if (!note) return;
+      const lines = reader.result.split(/\r?\n/).filter(l => l.trim() !== "");
+      let added = 0;
+      lines.forEach((line, i) => {
+        const cols = parseCSVLine(line);
+        if (i === 0 && cols[0].includes("日時")) return;
+        if (cols.length < 3 || !cols[0].trim() || !cols[2].trim()) return;
+        const catLabel = cols[1].trim();
+        let idx = CATEGORIES.findIndex(c => c.label === catLabel);
+        if (idx < 0) idx = parseInt(catLabel, 10);
+        if (isNaN(idx) || idx < 0 || idx > 9) idx = 0;
+        note.events.push({
+          id: Date.now().toString() + "-" + i,
+          datetime: cols[0].trim().replace(" ", "T"),
+          catIndex: idx,
+          content: cols[2].trim(),
+          source: (cols[3] || "").trim(),
+        });
+        added++;
+      });
+      if (added > 0) {
+        saveData();
+        renderEvents(document.getElementById("screen"));
+        alert(added + "件のイベントをインポートしました");
+      } else {
+        alert("インポートできるイベントがありませんでした");
+      }
+    };
+    reader.readAsText(f);
+  };
+  input.click();
 }
 function deleteEvent(id) {
   const note = currentNote();
@@ -222,15 +321,34 @@ function renderTimeline(main) {
   CATEGORIES.forEach((c, i) => {
     html += '<button class="' + (activeFilters[i] ? 'active' : '') + '" onclick="toggleFilter(' + i + ')">' + esc(c.label) + '</button>';
   });
+  html += '</div><div class="filter-bar no-print"><input type="text" id="tl-search" placeholder="キーワード検索（内容・出典）" oninput="setSearch(this.value)" /></div>';
+  html += '<div class="tl-stats">';
+  CATEGORIES.forEach((c, i) => {
+    const cnt = note.events.filter(e => e.catIndex === i).length;
+    if (cnt > 0) html += '<span class="stat-chip cat-' + i + '">' + esc(c.label) + ' ' + cnt + '</span>';
+  });
   html += '</div><div class="timeline">';
   const sorted = [...note.events].sort((a, b) => a.datetime.localeCompare(b.datetime));
+  let currentDate = null;
   sorted.forEach(e => {
     if (!activeFilters[e.catIndex]) return;
+    const datePart = e.datetime.slice(0, 10);
+    if (datePart !== currentDate) {
+      currentDate = datePart;
+      html += '<div class="tl-date-group">' + esc(datePart) + '</div>';
+    }
     const dt = e.datetime.replace("T", " ");
     html += '<div class="tl-item"><div class="tl-time">' + esc(dt) + ' <span class="tl-cat cat-' + e.catIndex + '">' + esc(CATEGORIES[e.catIndex].label) + '</span></div><div class="tl-content">' + esc(e.content) + '</div>' + (e.source ? '<div class="tl-source">出典: ' + esc(e.source) + '</div>' : '') + '</div>';
   });
   html += '</div></div>';
   main.innerHTML = html;
+}
+
+function setSearch(value) {
+  const q = value.trim().toLowerCase();
+  document.querySelectorAll(".tl-item").forEach(it => {
+    it.style.display = q === "" || it.textContent.toLowerCase().includes(q) ? "" : "none";
+  });
 }
 function toggleFilter(index) {
   activeFilters[index] = !activeFilters[index];
@@ -255,6 +373,9 @@ function renderExport(main) {
   let html = '<div class="card"><h2>エクスポート — ' + esc(note.title) + '</h2>';
   html += '<button class="btn btn-primary mb-16" onclick="exportCSV()">CSVをダウンロード</button> ';
   html += '<button class="btn btn-primary mb-16" onclick="exportMarkdown()">Markdownをダウンロード</button>';
+  html += '<h3 class="mb-16">バックアップ</h3>';
+  html += '<button class="btn btn-secondary mb-16" onclick="exportBackup()">全データ保存（JSON）</button> ';
+  html += '<button class="btn btn-secondary mb-16" onclick="importBackup()">復元（JSON）</button>';
   html += '<h3>Markdown プレビュー</h3><textarea style="width:100%;height:300px;font-size:0.8rem;font-family:monospace;" readonly>' + mdPreview + '</textarea></div>';
   main.innerHTML = html;
 }
@@ -287,6 +408,38 @@ function download(content, filename, mime) {
   a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
+}
+
+function exportBackup() {
+  download(JSON.stringify(data, null, 2), "chronology-backup.json", "application/json");
+}
+
+function importBackup() {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = ".json,application/json";
+  input.onchange = () => {
+    const f = input.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const d = JSON.parse(reader.result);
+        if (d && Array.isArray(d.notes) && d.notes.length > 0 && d.notes.every(n => n.id && n.title && Array.isArray(n.events))) {
+          data = d;
+          saveData();
+          navigate("notes");
+          alert("バックアップから復元しました");
+        } else {
+          alert("ファイルの形式が正しくありません");
+        }
+      } catch (e) {
+        alert("ファイルを読み込めませんでした");
+      }
+    };
+    reader.readAsText(f);
+  };
+  input.click();
 }
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("nav button").forEach(b => {
