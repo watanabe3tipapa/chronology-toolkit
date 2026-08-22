@@ -1,57 +1,52 @@
 # chronology-toolkit
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Version](https://img.shields.io/badge/version-1.0.0-green.svg)
-![LP](https://img.shields.io/badge/LP-GitHub%20Pages-6c8cff.svg)
+![License](https://img.shields.io/badge/license-MIT-blue.svg) ![Version](https://img.shields.io/badge/version-1.0.0-green.svg) ![LP](https://img.shields.io/badge/LP-GitHub%20Pages-6c8cff.svg)
 
-地震に備える個人用ツール（mtl）と、災害を時系列で記録・整理する調査用ツール（ptl）の 2 つの Web アプリを収録した
-**防災クロノロジー・ツールキット** です。フレームワーク不使用の Vanilla JS で動作し、ブラウザだけで完結します。
+防災クロノロジー・ツールキットは、ブラウザだけで完結する 2 本の Web アプリを収録した小さなコレクションです。フレームワークを使わない Vanilla HTML/CSS/JS の SPA として実装されており、サーバやビルド手順なしに動作します。
 
-> **📄 ランディングページ**: [https://watanabe3tipapa.github.io/chronology-toolkit/](https://watanabe3tipapa.github.io/chronology-toolkit/)
-> 2 つのツールをブラウザで直接利用できます。
+ランディングページ（GitHub Pages）から直接ブラウザで利用できます。
 
-## 目次
+ランディングページ: https://watanabe3tipapa.github.io/chronology-toolkit/
 
-- [ハイライト](#ハイライト)
-- [収録ツール](#収録ツール)
-- [始め方](#始め方)
-- [プロジェクト構成](#プロジェクト構成)
-- [開発コマンド](#開発コマンド)
-- [ランディングページ](#ランディングページ)
-- [データ保存について](#データ保存について)
-- [更新履歴](#更新履歴)
-- [ライセンス](#ライセンス)
+---
 
 ## ハイライト
 
-- 🏠 **地震マイ・タイムライン (mtl)** — 13 フェーズで家族の防災行動を時系列に整理。担当者割当・持ち出し品チェックリスト・1 枚紙の印刷に対応
-- 📋 **災害クロノロジー (ptl)** — 実際の災害を年表化（サンプルデータ 83 件を同梱）。カテゴリフィルタ・キーワード検索・CSV/MD 出力・CSV インポートに対応
-- 💾 **データ保全** — JSON バックアップ／復元で端末間のデータ移行が可能
-- 🧩 **フレームワーク不使用** — Vanilla HTML/CSS/JS のみ。サーバ・ビルド・依存関係なしで動く SPA
-- 🌐 **GitHub Pages で自動公開** — main への push で `deploy.yml` が起動し、即座に反映
+- 地震マイ・タイムライン (mtl): 家族の防災行動を13フェーズで整理（担当者割当・持ち出し品チェックリスト・印刷プレビュー・JSON バックアップ対応）
+- 災害クロノロジー (ptl): 災害の年表化とノート管理（サンプルデータ 83 件を同梱・カテゴリフィルタ・キーワード検索・CSV/Markdown 出力・CSV インポート・JSON バックアップ）
+- データはブラウザの localStorage に保存（サーバ送信なし／JSON バックアップで端末間移行が可能）
+- フレームワーク不使用（Vanilla JS）で、依存関係やビルド不要のシンプル構成
+- GitHub Actions による GitHub Pages 自動デプロイ（`.github/workflows/deploy.yml`）
 
-## 収録ツール
+---
 
-> 両ツールとも日本語 UI 専用・SPA 構成です。データはブラウザの localStorage に保存されます。
+## 収録ツール（概要）
 
-| ツール | 内容 | 主な機能 |
-| :--- | :--- | :--- |
-| [mtl/](mtl/) | 地震マイ・タイムライン — 発災直後からの行動計画を作成 | 13 フェーズ入力 / 家族メンバー登録と担当者割当 / 防災行動プリセット / 持ち出し品チェックリスト（標準セット付き）/ 印刷プレビュー / JSON バックアップ |
-| [ptl/](ptl/) | 災害クロノロジー — 実際の災害を時系列で整理 | 災害ノート管理 / カテゴリ 10 種（地震情報〜その他）/ 年表ビュー（日付グルーピング・キーワード検索・カテゴリ統計）/ CSV・Markdown 出力 / CSV インポート / JSON バックアップ |
+- mtl/ — 地震マイ・タイムライン
+  - 発災直後からの行動計画を作成するツール。13フェーズ入力、家族メンバー登録と担当者割当、持ち出し品チェックリスト（標準セット付）、印刷プレビュー、JSON バックアップなどを備えます。
+
+- ptl/ — 災害クロノロジー
+  - 災害を時系列で整理・記録する調査向けツール。災害ノート管理、カテゴリ（10 種）による集計、年表ビュー（日付グルーピング・キーワード検索）、CSV/Markdown 出力、CSV インポート、JSON バックアップをサポートします。初回アクセス時や localStorage が空／破損した場合は、サンプルデータ（83 件）が自動投入されます。
+
+両ツールとも日本語 UI の SPA で、データは localStorage に保存されます。
+
+---
 
 ## 始め方
 
-サーバ・ビルド・インストールは一切不要です。ブラウザで開くだけです。
+サーバ・ビルド・インストールは不要です。ブラウザで開くだけで動作します。
 
-- **GitHub Pages で利用**: [ランディングページ](https://watanabe3tipapa.github.io/chronology-toolkit/) を開く
-- **ローカルで確認**:
+- GitHub Pages で利用: 上記ランディングページを開く
+- ローカルで確認する場合（リポジトリのルートで実行）:
 
 ```bash
-python3 -m http.server 8000    # このリポジトリのルートで実行
+python3 -m http.server 8000    # リポジトリのルートで実行
 open http://localhost:8000     # ブラウザで開く
 ```
 
-## プロジェクト構成
+---
+
+## プロジェクト構成（抜粋）
 
 ```
 .
@@ -64,14 +59,16 @@ open http://localhost:8000     # ブラウザで開く
 │   ├── index.html
 │   ├── style.css
 │   └── app.js
-├── PLAN.md                    # 開発メモ（リポジトリのみ・Pages 非公開）
-├── DEV-MEMO.md                # 開発メモ（リポジトリのみ・Pages 非公開）
-├── README.md                  # 本ドキュメント（リポジトリのみ・Pages 非公開）
+├── PLAN.md                    # 開発メモ（リポジトリ内のみ）
+├── DEV-MEMO.md                # 開発メモ（リポジトリ内のみ）
+├── README.md                  # 本ドキュメント
 └── .github/workflows/
     └── deploy.yml             # GitHub Pages への自動デプロイ
 ```
 
-## 開発コマンド
+---
+
+## 開発・確認用コマンド（README に記載のもの）
 
 ```bash
 node -c mtl/app.js             # mtl の構文チェック
@@ -79,35 +76,35 @@ node -c ptl/app.js             # ptl の構文チェック
 python3 -m http.server 8000    # ローカル確認用サーバ
 ```
 
-更新内容を公開するには main へ push するだけです（`.github/workflows/deploy.yml` が自動デプロイ）。
+更新を公開するには、main ブランチへ push するだけで自動デプロイが走ります（`.github/workflows/deploy.yml` が Pages に `index.html` / `mtl/` / `ptl/` をアップロードします）。
 
-## ランディングページ
+---
 
-GitHub Pages で公開しています。main への push で `deploy.yml` が
-`index.html` / `mtl/` / `ptl/` のみを Pages にアップロードします（メモ類は非公開）。
+## データ保存と注意点
 
-- **ポータル**: [https://watanabe3tipapa.github.io/chronology-toolkit/](https://watanabe3tipapa.github.io/chronology-toolkit/)
-- **地震マイ・タイムライン**: [https://watanabe3tipapa.github.io/chronology-toolkit/mtl/](https://watanabe3tipapa.github.io/chronology-toolkit/mtl/)
-- **災害クロノロジー**: [https://watanabe3tipapa.github.io/chronology-toolkit/ptl/](https://watanabe3tipapa.github.io/chronology-toolkit/ptl/)
+- 入力データはブラウザの localStorage にのみ保存されます（外部サーバへ送信されません）。
+- ブラウザや端末をまたいだ自動同期は行われません。別端末へ移行するには JSON バックアップ／復元を用いてください。
+- ブラウザのキャッシュクリアやシークレットモードではデータは保持されません。
+- ptl は初回起動時や localStorage が空・破損している場合にサンプルデータ（2024〜2026 年の主な地震 83 件）を投入します。
+- データをリセットしたい場合はブラウザの開発者ツールで `localStorage.clear()` を実行し、ページをリロードしてください。
 
-## データ保存について
-
-- 入力データはブラウザの `localStorage` に保存されます（サーバ送信なし）
-- ブラウザや端末をまたいだデータ共有はできません（別端末への移行は JSON バックアップ／復元を使用）
-- ブラウザのキャッシュクリア・シークレットモードではデータは保持されません
-- ptl 初回アクセス時、または localStorage が空／破損の場合はサンプルデータ（2024〜2026 年の主な地震 83 件）が自動投入されます
-- データをリセットしたい場合はブラウザの開発者ツールで `localStorage.clear()` を実行後、ページをリロードしてください
+---
 
 ## 更新履歴
 
 ### v1.0.0
-
 - 初期リリース
-- 地震マイ・タイムライン（mtl）: 13 フェーズ入力 / 家族メンバー登録 / 持ち出し品チェックリスト / 印刷プレビュー / 防災行動・標準セットのプリセット / JSON バックアップ
-- 災害クロノロジー（ptl）: 災害ノート管理 / 年表ビュー（カテゴリフィルタ・キーワード検索・日付グルーピング・カテゴリ統計）/ CSV・Markdown 出力 / CSV インポート / イベント編集 / JSON バックアップ
-- サンプルデータ 83 件（2024.1〜2026.7 の主な地震、令和 8 年熊本地震を含む）
-- GitHub Pages への自動デプロイ（GitHub Actions）
+- mtl: 13 フェーズ入力、家族メンバー登録、持ち出し品チェックリスト、印刷プレビュー、プリセット、JSON バックアップ
+- ptl: 災害ノート管理、年表ビュー（カテゴリフィルタ・キーワード検索・日付グルーピング・カテゴリ統計）、CSV/Markdown 出力、CSV インポート、JSON バックアップ
+- サンプルデータ 83 件（2024.1〜2026.7 の主な地震を含む）
+- GitHub Pages 自動デプロイ設定
+
+---
 
 ## ライセンス
 
-MIT License
+このプロジェクトは MIT License の下で配布されています。
+
+---
+
+ランディングページ／各ツールはブラウザで直接利用できます。問題や提案がある場合は、リポジトリの Issue をご利用ください。
