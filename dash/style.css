@@ -62,3 +62,5 @@ footer { max-width: 960px; margin: 0 auto 24px; padding: 0 16px; font-size: 0.8r
 .x-link .x-note { font-size: 0.8rem; color: #666; margin-top: 2px; }
 .x-link a.x-open { background: #263238; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 4px; font-size: 0.85rem; white-space: nowrap; }
 .x-link a.x-open:hover { background: #37474f; }
+.x-link a.yt-open { background: #c62828; }
+.x-link a.yt-open:hover { background: #e53935; }

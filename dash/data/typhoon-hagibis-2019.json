@@ -21,5 +21,10 @@
     { "label": "#台風19号 の検索結果", "url": "https://x.com/search?q=%23%E5%8F%B0%E9%A2%A819%E5%8F%B7&f=live", "note": "台風19号に関する投稿をXで検索します" },
     { "label": "#東日本台風 の検索結果", "url": "https://x.com/search?q=%23%E6%9D%B1%E6%97%A5%E6%9C%AC%E5%8F%B0%E9%A2%A8&f=live", "note": "東日本台風の別称で検索します" },
     { "label": "千曲川 氾濫 の検索結果", "url": "https://x.com/search?q=%E5%8D%83%E6%9B%B2%E5%B7%9D+%E6%B1%BE%E6%BF%AB+%E5%8F%B0%E9%A2%A819%E5%8F%B7&f=live", "note": "千曲川の氾濫に関する投稿を検索します" }
+  ],
+  "youtubeLinks": [
+    { "label": "台風19号 の動画検索", "query": "台風19号", "note": "台風19号に関する動画をYouTubeで検索します" },
+    { "label": "千曲川 決壊 の動画検索", "query": "千曲川 決壊 台風19号", "note": "千曲川の堤防決壊に関する動画を検索します" },
+    { "label": "NHK 台風19号 の動画検索", "query": "NHK 台風19号", "note": "NHKの台風19号関連動画を検索します" }
   ]
 }

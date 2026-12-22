@@ -29,7 +29,7 @@
 - 📋 **災害クロノロジー (ptl)** — ユーザーは実際の災害を年表化します（サンプルデータ 188 件・5 ノートを同梱します）。カテゴリで絞り込み、キーワードで検索し、CSV/Markdown を出力し、CSV を読み込みます
 - 💾 **データ保全** — ユーザーは JSON でバックアップを保存し、復元し、端末間でデータを移行します
 - 🧩 **フレームワーク不使用** — 両ツールは Vanilla HTML/CSS/JS のみで動作します。サーバもビルドも依存関係も用意しません
-- 📡 **災害ダッシュボード（試作） (dash)** — ユーザーは災害ごとの公式情報と X への原文リンクを時系列とカテゴリ別件数で確認します
+- 📡 **災害ダッシュボード（試作） (dash)** — ユーザーは災害ごとの公式情報と X・YouTube への原文リンクを時系列とカテゴリ別件数で確認します
 - 🌐 **GitHub Pages で自動公開** — ユーザーが main へ push すると `deploy.yml` が起動し、即座に公開します
 
 ## 収録ツール
@@ -40,7 +40,7 @@
 | :--- | :--- | :--- |
 | [mtl/](mtl/) | 地震マイ・タイムライン — ユーザーは発災直後からの行動計画を作成します | 13 フェーズを入力し、家族メンバーを登録して担当者を割り当て、防災行動プリセットと持ち出し品の標準セットを使い、印刷プレビューを表示し、JSON バックアップを保存します |
 | [ptl/](ptl/) | 災害クロノロジー — ユーザーは実際の災害を時系列で整理します | 災害ノートを管理し、カテゴリ 10 種（地震情報〜その他）で分類し、年表を表示してカテゴリで絞り込み、キーワードで検索し、日付ごとにまとめ、カテゴリ別の件数を表示し、CSV/Markdown を出力し、CSV を読み込み、イベントを編集し、JSON バックアップを保存します |
-| [dash/](dash/) | 災害ダッシュボード（試作） — ユーザーは災害ごとの情報を1画面にまとめます | 災害を選択し、カテゴリ別件数と時系列を確認し、公式情報の原文と X の原文リンクを開きます。本ダッシュボードは投稿本文を転載せず、リンクのみを表示します |
+| [dash/](dash/) | 災害ダッシュボード（試作） — ユーザーは災害ごとの情報を1画面にまとめます | 災害を選択し、カテゴリ別件数と時系列を確認し、公式情報の原文と X・YouTube の原文リンクを開きます。本ダッシュボードは投稿本文や動画を転載せず、リンクのみを表示します |
 
 ## 始め方
 
@@ -141,7 +141,7 @@ This repository contains three web applications: **mtl**, a personal earthquake 
 - 📋 **Disaster Chronology (ptl)** — Users convert real disasters into timelines, filter records by category, search by keyword, export CSV/Markdown, and import CSV. The toolkit includes 188 sample events in 5 notes
 - 💾 **Data portability** — Users back up data to JSON, restore backups, and move data between devices
 - 🧩 **No framework** — Both tools run on vanilla HTML/CSS/JS only. Users prepare no server, no build step, and no dependencies
-- 📡 **Disaster Dashboard (prototype) (dash)** — Users review official information and original-post links for each disaster as a timeline with per-category counts
+- 📡 **Disaster Dashboard (prototype) (dash)** — Users review official information and original-post links to X and YouTube for each disaster as a timeline with per-category counts
 - 🌐 **Automatic publishing on GitHub Pages** — When users push to `main`, `deploy.yml` runs and publishes the site immediately
 
 ### Tools in this repository
@@ -152,7 +152,7 @@ This repository contains three web applications: **mtl**, a personal earthquake 
 | :--- | :--- | :--- |
 | [mtl/](mtl/) | Earthquake My Timeline — Users build an action plan for the minutes and hours after a major earthquake | Users enter actions in 13 phases, register family members, assign owners, add preset actions and a preset go-bag set, preview a printable sheet, and save JSON backups |
 | [ptl/](ptl/) | Disaster Chronology — Users organize real disasters as timelines | Users manage disaster notes, classify events into 10 categories (earthquake information through other), display timelines, filter by category, search by keyword, group events by date, show per-category counts, export CSV/Markdown, import CSV, edit events, and save JSON backups |
-| [dash/](dash/) | Disaster Dashboard (prototype) — Users summarize disaster information on one page | Users select a disaster, review per-category counts and the timeline, and open official sources and original X posts through links. The dashboard shows links only and never republishes post text |
+| [dash/](dash/) | Disaster Dashboard (prototype) — Users summarize disaster information on one page | Users select a disaster, review per-category counts and the timeline, and open official sources and original X posts and YouTube videos through links. The dashboard shows links only and never republishes post text or video content |
 
 ### Getting started
 

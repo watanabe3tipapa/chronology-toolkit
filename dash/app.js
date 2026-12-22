@@ -67,6 +67,7 @@ async function loadDisaster(main, id) {
 function renderDashboard(main, data) {
   const entries = (Array.isArray(data.entries) ? data.entries : []).map(normalizeEntry).filter(Boolean);
   const xLinks = (Array.isArray(data.xLinks) ? data.xLinks : []).filter(l => l && typeof l === "object" && httpUrl(l.url || ""));
+  const youtubeLinks = (Array.isArray(data.youtubeLinks) ? data.youtubeLinks : []).filter(l => l && typeof l === "object" && typeof l.query === "string" && l.query.trim() !== "");
   const hashtags = (Array.isArray(data.hashtags) ? data.hashtags : []).filter(t => typeof t === "string" && t);
   const officialCount = entries.filter(e => e.status === "公式").length;
 
@@ -85,6 +86,7 @@ function renderDashboard(main, data) {
   html += `<div class="kpi"><div class="kpi-num">${entries.length}</div><div class="kpi-label">情報件数</div></div>`;
   html += `<div class="kpi"><div class="kpi-num">${officialCount}</div><div class="kpi-label">公式情報</div></div>`;
   html += `<div class="kpi"><div class="kpi-num">${xLinks.length}</div><div class="kpi-label">Xリンク</div></div>`;
+  html += `<div class="kpi"><div class="kpi-num">${youtubeLinks.length}</div><div class="kpi-label">YouTubeリンク</div></div>`;
   html += `</div></div>`;
 
   html += `<div class="card"><h2>カテゴリ別件数</h2><div class="tl-stats">`;
@@ -123,6 +125,16 @@ function renderDashboard(main, data) {
   }
   xLinks.forEach(l => {
     html += `<div class="x-link"><div><div class="x-label">${esc(l.label || "")}</div><div class="x-note">${esc(l.note || "")}</div></div><a class="x-open" href="${escAttr(httpUrl(l.url))}" target="_blank" rel="noopener noreferrer">Xで開く</a></div>`;
+  });
+  html += `</div></div>`;
+
+  html += `<div class="card"><h2>YouTube リンク集</h2><p class="meta mb-16">動画は埋め込みも転載もせず、YouTube の検索結果へのリンクのみを表示します。</p><div class="x-links">`;
+  if (youtubeLinks.length === 0) {
+    html += `<p class="meta">YouTube リンクはまだ登録されていません。</p>`;
+  }
+  youtubeLinks.forEach(l => {
+    const url = "https://www.youtube.com/results?search_query=" + encodeURIComponent(l.query);
+    html += `<div class="x-link"><div><div class="x-label">${esc(l.label || l.query)}</div><div class="x-note">${esc(l.note || "")}</div></div><a class="x-open yt-open" href="${escAttr(url)}" target="_blank" rel="noopener noreferrer">YouTubeで開く</a></div>`;
   });
   html += `</div></div>`;
 
