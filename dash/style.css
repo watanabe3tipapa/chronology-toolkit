@@ -1,0 +1,64 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; background: #f5f5f5; color: #333; }
+header { background: #263238; color: #fff; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+header h1 { font-size: 1.3rem; }
+nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+nav .nav-note { font-size: 0.85rem; opacity: 0.85; }
+nav a { color: #fff; background: rgba(255,255,255,0.15); padding: 6px 14px; border-radius: 4px; text-decoration: none; font-size: 0.85rem; }
+nav a:hover { background: rgba(255,255,255,0.3); }
+#screen { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+footer { max-width: 960px; margin: 0 auto 24px; padding: 0 16px; font-size: 0.8rem; color: #777; }
+
+.card { background: #fff; border-radius: 8px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.card h2 { font-size: 1.1rem; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #263238; }
+.card h3 { font-size: 1rem; margin: 20px 0 10px; }
+.empty-state { text-align: center; padding: 40px 20px; color: #999; }
+.mb-16 { margin-bottom: 16px; }
+.mt-8 { margin-top: 8px; }
+
+.disaster-select { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.disaster-select label { font-weight: bold; font-size: 0.9rem; }
+.disaster-select select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.9rem; font-family: inherit; min-width: 260px; }
+.meta { font-size: 0.85rem; color: #666; }
+.summary { font-size: 0.95rem; line-height: 1.7; margin-bottom: 12px; }
+.hashtags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.hashtag { font-size: 0.8rem; padding: 2px 10px; border-radius: 12px; background: #eceff1; color: #263238; }
+
+.kpis { display: flex; gap: 12px; flex-wrap: wrap; }
+.kpi { flex: 1; min-width: 140px; background: #f5f7fa; border-radius: 8px; padding: 16px; text-align: center; }
+.kpi .kpi-num { font-size: 1.6rem; font-weight: bold; }
+.kpi .kpi-label { font-size: 0.8rem; color: #666; margin-top: 4px; }
+
+.tl-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.stat-chip { font-size: 0.75rem; padding: 2px 8px; border-radius: 10px; color: #333; }
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before { content: ""; position: absolute; left: 12px; top: 0; bottom: 0; width: 2px; background: #263238; }
+.tl-item { position: relative; padding: 8px 0 8px 16px; margin-bottom: 4px; }
+.tl-item::before { content: ""; position: absolute; left: -24px; top: 14px; width: 10px; height: 10px; border-radius: 50%; background: #263238; border: 2px solid #fff; }
+.tl-item .tl-time { font-size: 0.8rem; color: #666; }
+.tl-cat { display: inline-block; font-size: 0.7rem; padding: 1px 6px; border-radius: 3px; color: #333; margin-left: 4px; }
+.tl-item .tl-title { margin-top: 2px; font-size: 0.9rem; }
+.tl-item .tl-source { font-size: 0.75rem; color: #888; }
+.tl-item .tl-source a { color: #1565c0; }
+.tl-date-group { margin: 14px 0 2px; padding-bottom: 2px; font-weight: bold; font-size: 0.9rem; color: #263238; border-bottom: 1px solid #e3e8f1; }
+.status-badge { display: inline-block; font-size: 0.7rem; padding: 1px 6px; border-radius: 3px; margin-left: 6px; }
+.status-official { background: #dcedc8; color: #33691e; }
+.status-unverified { background: #fff3e0; color: #e65100; }
+
+.cat-0 { background: #ef9a9a; }
+.cat-1 { background: #90caf9; }
+.cat-2 { background: #ffcc80; }
+.cat-3 { background: #bdbdbd; }
+.cat-4 { background: #a5d6a7; }
+.cat-5 { background: #ce93d8; }
+.cat-6 { background: #80cbc4; }
+.cat-7 { background: #f48fb1; }
+.cat-8 { background: #9fa8da; }
+.cat-9 { background: #b0bec5; }
+
+.x-links { display: flex; flex-direction: column; gap: 10px; }
+.x-link { display: flex; gap: 12px; align-items: center; justify-content: space-between; background: #f5f7fa; border-radius: 8px; padding: 14px 16px; flex-wrap: wrap; }
+.x-link .x-label { font-weight: bold; font-size: 0.95rem; }
+.x-link .x-note { font-size: 0.8rem; color: #666; margin-top: 2px; }
+.x-link a.x-open { background: #263238; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 4px; font-size: 0.85rem; white-space: nowrap; }
+.x-link a.x-open:hover { background: #37474f; }

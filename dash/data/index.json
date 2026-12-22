@@ -1,0 +1,11 @@
+{
+  "disasters": [
+    {
+      "id": "typhoon-hagibis-2019",
+      "title": "令和元年台風19号（東日本台風）",
+      "file": "typhoon-hagibis-2019.json",
+      "occurredAt": "2019-10-12",
+      "hashtags": ["#台風19号", "#東日本台風", "#令和元年台風19号"]
+    }
+  ]
+}

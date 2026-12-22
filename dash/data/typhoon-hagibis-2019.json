@@ -1,0 +1,25 @@
+{
+  "id": "typhoon-hagibis-2019",
+  "title": "令和元年台風19号（東日本台風）",
+  "summary": "2019年10月12日に伊豆半島へ上陸した台風19号です。記録的な大雨と暴風により、東日本を中心に河川の氾濫や土砂崩れが相次ぎました。本データは試作用のサンプルです。",
+  "occurredAt": "2019-10-12",
+  "updatedAt": "2026-12-22",
+  "hashtags": ["#台風19号", "#東日本台風", "#令和元年台風19号"],
+  "entries": [
+    { "datetime": "2019-10-10T10:00", "categoryIndex": 9, "title": "気象庁が記録的暴風・大雨・高潮への最大級の警戒を呼びかけ", "source": "気象庁", "url": "https://www.jma.go.jp/", "status": "公式", "note": "" },
+    { "datetime": "2019-10-12T15:00", "categoryIndex": 6, "title": "東海道新幹線が13日に計画運休を決定し、JR首都圏も終日運休の見通しとなった", "source": "JR東日本", "url": "https://www.jreast.co.jp/", "status": "公式", "note": "" },
+    { "datetime": "2019-10-12T19:00", "categoryIndex": 9, "title": "台風19号が伊豆半島南部に上陸し、その後関東へ接近した", "source": "気象庁", "url": "https://www.jma.go.jp/", "status": "公式", "note": "" },
+    { "datetime": "2019-10-13T07:00", "categoryIndex": 3, "title": "千曲川（長野市）の堤防が決壊し、浸水が拡大した", "source": "NHK", "url": "https://www.nhk.or.jp/", "status": "公式", "note": "" },
+    { "datetime": "2019-10-13T09:00", "categoryIndex": 3, "title": "宮城県丸森町で阿武隈川の氾濫と土砂崩れが相次いだ", "source": "NHK", "url": "https://www.nhk.or.jp/", "status": "公式", "note": "" },
+    { "datetime": "2019-10-13T10:00", "categoryIndex": 4, "title": "警察・消防・自衛隊がボートやヘリで救助活動を行った（長野・栃木・宮城等）", "source": "消防庁", "url": "https://www.fdma.go.jp/", "status": "公式", "note": "" },
+    { "datetime": "2019-10-13T12:00", "categoryIndex": 6, "title": "北陸新幹線の車両10編成が長野総合車両センターで浸水した", "source": "JR東日本", "url": "https://www.jreast.co.jp/", "status": "公式", "note": "" },
+    { "datetime": "2019-10-13T18:00", "categoryIndex": 2, "title": "12都県の多数の地域で避難指示が発令された", "source": "消防庁", "url": "https://www.fdma.go.jp/", "status": "公式", "note": "" },
+    { "datetime": "2019-10-14T09:00", "categoryIndex": 3, "title": "消防庁発表で死者・行方不明者が多数となり、浸水家屋が広範囲に拡大した", "source": "消防庁", "url": "https://www.fdma.go.jp/", "status": "公式", "note": "" },
+    { "datetime": "2019-10-25T15:00", "categoryIndex": 8, "title": "政府が台風19号を激甚災害に指定する閣議決定を行った", "source": "内閣府", "url": "https://www.bousai.go.jp/", "status": "公式", "note": "" }
+  ],
+  "xLinks": [
+    { "label": "#台風19号 の検索結果", "url": "https://x.com/search?q=%23%E5%8F%B0%E9%A2%A819%E5%8F%B7&f=live", "note": "台風19号に関する投稿をXで検索します" },
+    { "label": "#東日本台風 の検索結果", "url": "https://x.com/search?q=%23%E6%9D%B1%E6%97%A5%E6%9C%AC%E5%8F%B0%E9%A2%A8&f=live", "note": "東日本台風の別称で検索します" },
+    { "label": "千曲川 氾濫 の検索結果", "url": "https://x.com/search?q=%E5%8D%83%E6%9B%B2%E5%B7%9D+%E6%B1%BE%E6%BF%AB+%E5%8F%B0%E9%A2%A819%E5%8F%B7&f=live", "note": "千曲川の氾濫に関する投稿を検索します" }
+  ]
+}

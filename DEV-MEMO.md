@@ -47,7 +47,7 @@
 
 ### デプロイ構成
 - 開発者は GitHub Actions で GitHub Pages へ自動公開します: `.github/workflows/deploy.yml`
-- 公開対象は `index.html` / `mtl/` / `ptl/` のみとし、開発者は `_site` にコピーしてアップロードします
+- 公開対象は `index.html` / `mtl/` / `ptl/` / `dash/` のみとし、開発者は `_site` にコピーしてアップロードします
 - 非公開: PLAN.md / DEV-MEMO.md / README.md（リポジトリには含めますが、Pages には公開しません）
 - URL: https://watanabe3tipapa.github.io/chronology-toolkit/
 - キャッシュ対策: 開発者は script タグにバージョンクエリを付与します（更新時に ?v=N を上げます）
@@ -116,6 +116,11 @@
 - 開発者は onclick 属性への ID 埋め込みをエスケープし、mtl のプリセットボタンはインデックス渡しに変更しました
 - キャッシュバスターを mtl ?v=4 から ?v=5 に、ptl ?v=7 から ?v=8 に上げました
 
+#### 2026-12-22 災害ダッシュボード試作（dash）
+- 開発者は災害ごとに公式情報と X への原文リンクをまとめるダッシュボードを新設しました。X API は使わず、投稿本文を転載せず、原文リンクのみを表示します
+- 開発者は災害ごとのデータファイル（dash/data 配下）を追加し、試作用サンプルとして令和元年台風19号のデータを用意しました
+- 開発者は deploy.yml の公開対象に dash/ を追加し、ポータルにカードを追加しました
+
 ### ファイル構成
 ```
 chronology-toolkit/
@@ -128,8 +133,13 @@ chronology-toolkit/
 │   ├── index.html
 │   ├── style.css
 │   └── app.js
-└── ptl/
+├── ptl/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+└── dash/
     ├── index.html
     ├── style.css
-    └── app.js
+    ├── app.js
+    └── data/
 ```
