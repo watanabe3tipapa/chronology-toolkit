@@ -46,20 +46,20 @@ table .actions { white-space: nowrap; text-align: right; }
 .tl-item { position: relative; padding: 8px 0 8px 16px; margin-bottom: 4px; }
 .tl-item::before { content: ""; position: absolute; left: -24px; top: 14px; width: 10px; height: 10px; border-radius: 50%; background: #1a237e; border: 2px solid #fff; }
 .tl-item .tl-time { font-size: 0.8rem; color: #666; }
-.tl-item .tl-cat { display: inline-block; font-size: 0.7rem; padding: 1px 6px; border-radius: 3px; color: #fff; margin-left: 4px; }
+.tl-item .tl-cat { display: inline-block; font-size: 0.7rem; padding: 1px 6px; border-radius: 3px; color: #333; margin-left: 4px; }
 .tl-item .tl-content { margin-top: 2px; font-size: 0.9rem; }
 .tl-item .tl-source { font-size: 0.75rem; color: #888; }
 
-.cat-0 { background: #c62828; }
-.cat-1 { background: #0277bd; }
-.cat-2 { background: #e65100; }
-.cat-3 { background: #424242; }
-.cat-4 { background: #2e7d32; }
-.cat-5 { background: #6a1b9a; }
-.cat-6 { background: #00838f; }
-.cat-7 { background: #ad1457; }
-.cat-8 { background: #1565c0; }
-.cat-9 { background: #78909c; }
+.cat-0 { background: #ef9a9a; }
+.cat-1 { background: #90caf9; }
+.cat-2 { background: #ffcc80; }
+.cat-3 { background: #bdbdbd; }
+.cat-4 { background: #a5d6a7; }
+.cat-5 { background: #ce93d8; }
+.cat-6 { background: #80cbc4; }
+.cat-7 { background: #f48fb1; }
+.cat-8 { background: #9fa8da; }
+.cat-9 { background: #b0bec5; }
 
 .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
 .filter-bar button { padding: 4px 10px; border: 1px solid #ccc; border-radius: 12px; background: #fff; cursor: pointer; font-size: 0.8rem; }
@@ -67,7 +67,7 @@ table .actions { white-space: nowrap; text-align: right; }
 .filter-bar input { flex: 1; min-width: 200px; padding: 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.85rem; }
 
 .tl-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.stat-chip { font-size: 0.75rem; padding: 2px 8px; border-radius: 10px; color: #fff; }
+.stat-chip { font-size: 0.75rem; padding: 2px 8px; border-radius: 10px; color: #333; }
 .tl-date-group { margin: 14px 0 2px; padding-bottom: 2px; font-weight: bold; font-size: 0.9rem; color: #1a237e; border-bottom: 1px solid #e3e8f1; }
 
 @media print {
