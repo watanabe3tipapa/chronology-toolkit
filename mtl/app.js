@@ -78,28 +78,44 @@ function loadData() {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === "object" && Array.isArray(parsed.family) && Array.isArray(parsed.phases) && Array.isArray(parsed.items)) {
-        if (typeof parsed.name !== "string" || !parsed.name) parsed.name = "我が家のタイムライン";
-        // ensure all phase entries exist
-        PHASES.forEach(p => {
-          if (!parsed.phases.find(x => x.phaseId === p.id)) {
-            parsed.phases.push({ phaseId: p.id, actions: [] });
-          }
-        });
-        // ensure all item categories exist
-        ITEM_CATEGORIES.forEach(c => {
-          if (!parsed.items.find(x => x.category === c)) {
-            parsed.items.push({ category: c, entries: [] });
-          }
-        });
-        return parsed;
+        return normalizeData(parsed);
       }
     }
   } catch (e) { /* ignore */ }
   return defaultData();
 }
 
+function normalizeData(d) {
+  d.family = d.family.filter(m => m && typeof m === "object").map((m, i) => ({
+    id: m.id ? String(m.id) : "m-" + i + "-" + Date.now(),
+    name: typeof m.name === "string" ? m.name : "",
+  }));
+  d.phases = d.phases.filter(p => p && typeof p === "object").map(p => ({
+    phaseId: String(p.phaseId || ""),
+    actions: (Array.isArray(p.actions) ? p.actions : []).filter(a => a && typeof a === "object").map(a => ({
+      text: typeof a.text === "string" ? a.text : "",
+      assigneeId: a.assigneeId ? String(a.assigneeId) : "",
+    })),
+  }));
+  d.items = d.items.filter(c => c && typeof c === "object").map(c => ({
+    category: String(c.category || ""),
+    entries: (Array.isArray(c.entries) ? c.entries : []).filter(e => e && typeof e === "object").map(e => ({
+      name: typeof e.name === "string" ? e.name : "",
+      checked: !!e.checked,
+    })),
+  }));
+  if (typeof d.name !== "string" || !d.name) d.name = "我が家のタイムライン";
+  PHASES.forEach(p => {
+    if (!d.phases.find(x => x.phaseId === p.id)) d.phases.push({ phaseId: p.id, actions: [] });
+  });
+  ITEM_CATEGORIES.forEach(c => {
+    if (!d.items.find(x => x.category === c)) d.items.push({ category: c, entries: [] });
+  });
+  return d;
+}
+
 function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
 }
 
 /* === Navigation === */
@@ -166,7 +182,7 @@ function importJSON() {
       try {
         const d = JSON.parse(reader.result);
         if (d && typeof d === "object" && Array.isArray(d.family) && Array.isArray(d.phases) && Array.isArray(d.items)) {
-          data = d;
+          data = normalizeData(d);
           saveData();
           render();
           alert("バックアップから復元しました");
@@ -269,8 +285,8 @@ function renderPhases(main) {
     });
     if (presets.length > 0) {
       html += `<div class="preset-bar">`;
-      presets.forEach(t => {
-        html += `<button class="preset-chip" onclick="addPresetAction(${pi}, '${esc(t)}')">＋ ${esc(t)}</button>`;
+      presets.forEach((t, ti) => {
+        html += `<button class="preset-chip" onclick="addPresetAction(${pi}, ${ti})">＋ ${esc(t)}</button>`;
       });
       html += `</div>`;
     }
@@ -278,7 +294,7 @@ function renderPhases(main) {
       <input type="text" id="action-text-${pi}" placeholder="防災行動" />
       <select id="action-assignee-${pi}">
         <option value="">担当者を選択</option>
-        ${data.family.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join("")}
+        ${data.family.map(m => `<option value="${escAttr(m.id)}">${esc(m.name)}</option>`).join("")}
       </select>
       <button class="btn btn-primary btn-sm" onclick="addAction(${pi})">追加</button>
     </div>`;
@@ -288,8 +304,10 @@ function renderPhases(main) {
   main.innerHTML = html;
 }
 
-function addPresetAction(phaseIndex, text) {
+function addPresetAction(phaseIndex, presetIndex) {
   const phaseId = PHASES[phaseIndex].id;
+  const text = (PRESET_ACTIONS[phaseId] || [])[presetIndex];
+  if (!text) return;
   const phaseData = data.phases.find(x => x.phaseId === phaseId);
   if (phaseData.actions.some(a => a.text === text)) return;
   phaseData.actions.push({ text, assigneeId: "" });
@@ -398,7 +416,7 @@ function renderPreview(main) {
     <p>ブラウザの印刷機能（Ctrl+P / Cmd+P）で印刷してください。</p>
     <button class="btn btn-primary mt-8" onclick="window.print()">印刷を開く</button>
   </div>`;
-  html += `<div class="card"><h2>${esc(data.name)}</h2><p>家族: ${data.family.map(m => m.name).join("、")}</p>`;
+  html += `<div class="card"><h2>${esc(data.name)}</h2><p>家族: ${data.family.map(m => esc(m.name)).join("、")}</p>`;
   PHASES.forEach(p => {
     const phaseData = data.phases.find(x => x.phaseId === p.id);
     if (!phaseData || phaseData.actions.length === 0) return;
@@ -425,6 +443,10 @@ function renderPreview(main) {
     html += `</div>`;
   }
   main.innerHTML = html;
+}
+
+function escAttr(s) {
+  return esc(String(s)).replace(/"/g, "&quot;");
 }
 
 function esc(s) {

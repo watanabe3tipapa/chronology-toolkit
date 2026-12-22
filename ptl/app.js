@@ -252,21 +252,44 @@ function loadData() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const d = JSON.parse(raw);
-      if (d && Array.isArray(d.notes) && d.notes.length > 0 && d.notes.every(n => n.id && n.title && Array.isArray(n.events))) {
-        return d;
+      if (d && Array.isArray(d.notes) && d.notes.every(n => n && n.id && n.title && Array.isArray(n.events))) {
+        return normalizeData(d);
       }
     }
   } catch (e) {}
   return defaultData();
 }
+function normalizeData(d) {
+  d.notes = d.notes.map((n, ni) => ({
+    id: String(n.id),
+    title: String(n.title),
+    createdAt: typeof n.createdAt === "string" ? n.createdAt : "",
+    events: n.events.filter(e => e && typeof e === "object").map((e, ei) => {
+      let catIndex = parseInt(e.catIndex, 10);
+      if (isNaN(catIndex) || catIndex < 0 || catIndex > 9) catIndex = 0;
+      return {
+        id: e.id ? String(e.id) : "e-" + ni + "-" + ei + "-" + Date.now(),
+        datetime: typeof e.datetime === "string" ? e.datetime : "",
+        catIndex,
+        content: typeof e.content === "string" ? e.content : "",
+        source: typeof e.source === "string" ? e.source : "",
+      };
+    }),
+  }));
+  if (!d.notes.find(n => n.id === d.currentNoteId)) {
+    d.currentNoteId = d.notes.length > 0 ? d.notes[0].id : null;
+  }
+  return d;
+}
 function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
 }
 function currentNote() {
   if (!data.currentNoteId) return null;
   return data.notes.find(n => n.id === data.currentNoteId) || null;
 }
 function navigate(screen) {
+  editingEventId = null;
   currentScreen = screen;
   document.querySelectorAll("nav button").forEach(b => {
     b.classList.toggle("active", b.dataset.screen === screen);
@@ -290,7 +313,7 @@ function renderNotes(main) {
     html += '<table><thead><tr><th>災害名</th><th>イベント数</th><th>作成日</th><th class="actions"></th></tr></thead><tbody>';
     data.notes.forEach((n, i) => {
       const isCurrent = n.id === data.currentNoteId;
-      html += '<tr style="' + (isCurrent ? 'background:#e8eaf6' : '') + '"><td>' + esc(n.title) + (isCurrent ? ' (編集中)' : '') + '</td><td>' + n.events.length + '件</td><td>' + n.createdAt + '</td><td class="actions"><button class="btn btn-primary btn-sm" onclick="selectNote(\'' + n.id + '\')">編集</button><button class="btn btn-danger btn-sm" onclick="deleteNote(\'' + n.id + '\')">削除</button></td></tr>';
+      html += '<tr style="' + (isCurrent ? 'background:#e8eaf6' : '') + '"><td>' + esc(n.title) + (isCurrent ? ' (編集中)' : '') + '</td><td>' + n.events.length + '件</td><td>' + esc(n.createdAt) + '</td><td class="actions"><button class="btn btn-primary btn-sm" onclick="selectNote(\'' + jsId(n.id) + '\')">編集</button><button class="btn btn-danger btn-sm" onclick="deleteNote(\'' + jsId(n.id) + '\')">削除</button></td></tr>';
     });
     html += '</tbody></table>';
   }
@@ -333,7 +356,7 @@ function renderEvents(main) {
   } else {
     html += '<table><thead><tr><th>日時</th><th>カテゴリ</th><th>内容</th><th class="actions"></th></tr></thead><tbody>';
     sorted.forEach(e => {
-      html += '<tr><td style="white-space:nowrap">' + esc(e.datetime.replace("T", " ")) + '</td><td><span class="tl-cat cat-' + e.catIndex + '">' + esc(CATEGORIES[e.catIndex].label) + '</span></td><td>' + esc(e.content) + '</td><td class="actions"><button class="btn btn-secondary btn-sm" onclick="editEvent(\'' + e.id + '\')">編集</button> <button class="btn btn-danger btn-sm" onclick="deleteEvent(\'' + e.id + '\')">削除</button></td></tr>';
+      html += '<tr><td style="white-space:nowrap">' + esc(e.datetime.replace("T", " ")) + '</td><td><span class="tl-cat cat-' + e.catIndex + '">' + esc(CATEGORIES[e.catIndex].label) + '</span></td><td>' + esc(e.content) + '</td><td class="actions"><button class="btn btn-secondary btn-sm" onclick="editEvent(\'' + jsId(e.id) + '\')">編集</button> <button class="btn btn-danger btn-sm" onclick="deleteEvent(\'' + jsId(e.id) + '\')">削除</button></td></tr>';
     });
     html += '</tbody></table>';
   }
@@ -450,10 +473,14 @@ function importCSV() {
   input.click();
 }
 function deleteEvent(id) {
+  if (id === editingEventId) editingEventId = null;
   const note = currentNote();
   note.events = note.events.filter(e => e.id !== id);
   saveData();
   renderEvents(document.getElementById("screen"));
+}
+function jsId(s) {
+  return esc(String(s)).replace(/"/g, "&quot;").replace(/'/g, "\\'");
 }
 function esc(s) {
   if (typeof s !== "string") return "";
@@ -503,6 +530,19 @@ function setSearch(value) {
   document.querySelectorAll(".tl-item").forEach(it => {
     it.style.display = q === "" || it.textContent.toLowerCase().includes(q) ? "" : "none";
   });
+  let group = null;
+  let groupHasVisible = false;
+  const flushGroup = () => { if (group) group.style.display = groupHasVisible ? "" : "none"; };
+  document.querySelectorAll(".tl-date-group, .tl-item").forEach(el => {
+    if (el.classList.contains("tl-date-group")) {
+      flushGroup();
+      group = el;
+      groupHasVisible = false;
+    } else if (el.style.display !== "none") {
+      groupHasVisible = true;
+    }
+  });
+  flushGroup();
 }
 function toggleFilter(index) {
   activeFilters[index] = !activeFilters[index];
@@ -530,7 +570,7 @@ function renderExport(main) {
   html += '<h3 class="mb-16">バックアップ</h3>';
   html += '<button class="btn btn-secondary mb-16" onclick="exportBackup()">全データ保存（JSON）</button> ';
   html += '<button class="btn btn-secondary mb-16" onclick="importBackup()">復元（JSON）</button>';
-  html += '<h3>Markdown プレビュー</h3><textarea style="width:100%;height:300px;font-size:0.8rem;font-family:monospace;" readonly>' + mdPreview + '</textarea></div>';
+  html += '<h3>Markdown プレビュー</h3><textarea style="width:100%;height:300px;font-size:0.8rem;font-family:monospace;" readonly>' + esc(mdPreview) + '</textarea></div>';
   main.innerHTML = html;
 }
 function exportCSV() {
@@ -580,7 +620,7 @@ function importBackup() {
       try {
         const d = JSON.parse(reader.result);
         if (d && Array.isArray(d.notes) && d.notes.length > 0 && d.notes.every(n => n.id && n.title && Array.isArray(n.events))) {
-          data = d;
+          data = normalizeData(d);
           saveData();
           navigate("notes");
           alert("バックアップから復元しました");
